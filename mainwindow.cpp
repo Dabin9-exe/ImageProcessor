@@ -103,10 +103,16 @@ void MainWindow::createToolBars()
 // 實作 Slot 動作
 void MainWindow::openImage()
 {
-    QString fileName = QFileDialog::getOpenFileName(this, tr("開啟影像"), "", tr("Image Files (*.png *.jpg *.bmp)"));
-    if (!fileName.isEmpty()) {
-        imageLabel->setText(tr("已開啟檔案：\n%1").arg(fileName));
+    QString fileName = QFileDialog::getOpenFileName(this, tr("開啟影像"), "", tr("Image Files (*.png *.jpg *.jpeg *.bmp)"));
+    if (fileName.isEmpty()) {
+        return;
     }
+    QPixmap pixmap(fileName);
+    if(pixmap.isNull()){
+        QMessageBox::warning(this, tr("錯誤"), tr("無法讀取此檔案或檔案已損毀"));
+        return;
+    }
+    imageLabel->setPixmap(pixmap.scaled(imageLabel->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
 }
 
 void MainWindow::saveImage()
