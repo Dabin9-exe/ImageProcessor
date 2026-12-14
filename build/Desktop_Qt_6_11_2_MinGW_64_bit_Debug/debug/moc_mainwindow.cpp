@@ -43,16 +43,55 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "openImage",
         "",
         "saveImage",
-        "editImage"
+        "saveImageAs",
+        "rotateRight",
+        "rotateLeft",
+        "resetRotation",
+        "onRotationChanged",
+        "angle",
+        "flipHorizontal",
+        "flipVertical",
+        "applyMirrorSelection",
+        "toggleCropMode",
+        "checked",
+        "applyCrop",
+        "undoImage",
+        "redoImage"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Slot 'openImage'
         QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'saveImage'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'editImage'
-        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<bool()>(3, 2, QMC::AccessPrivate, QMetaType::Bool),
+        // Slot 'saveImageAs'
+        QtMocHelpers::SlotData<bool()>(4, 2, QMC::AccessPrivate, QMetaType::Bool),
+        // Slot 'rotateRight'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'rotateLeft'
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'resetRotation'
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onRotationChanged'
+        QtMocHelpers::SlotData<void(int)>(8, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 9 },
+        }}),
+        // Slot 'flipHorizontal'
+        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'flipVertical'
+        QtMocHelpers::SlotData<void()>(11, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'applyMirrorSelection'
+        QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'toggleCropMode'
+        QtMocHelpers::SlotData<void(bool)>(13, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Bool, 14 },
+        }}),
+        // Slot 'applyCrop'
+        QtMocHelpers::SlotData<void()>(15, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'undoImage'
+        QtMocHelpers::SlotData<void()>(16, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'redoImage'
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -77,12 +116,24 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->openImage(); break;
-        case 1: _t->saveImage(); break;
-        case 2: _t->editImage(); break;
+        case 1: { bool _r = _t->saveImage();
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
+        case 2: { bool _r = _t->saveImageAs();
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
+        case 3: _t->rotateRight(); break;
+        case 4: _t->rotateLeft(); break;
+        case 5: _t->resetRotation(); break;
+        case 6: _t->onRotationChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 7: _t->flipHorizontal(); break;
+        case 8: _t->flipVertical(); break;
+        case 9: _t->applyMirrorSelection(); break;
+        case 10: _t->toggleCropMode((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 11: _t->applyCrop(); break;
+        case 12: _t->undoImage(); break;
+        case 13: _t->redoImage(); break;
         default: ;
         }
     }
-    (void)_a;
 }
 
 const QMetaObject *MainWindow::metaObject() const
@@ -104,14 +155,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 14)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 14;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 14)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 14;
     }
     return _id;
 }
